@@ -1,9 +1,32 @@
-import express from 'express'
+import express, { type NextFunction, type Request, type Response} from 'express'
+import type { HttpError } from 'http-errors'
+import {config} from 'dotenv'
+import createHttpError from 'http-errors'
+config()
 
 const app=express()
 
 app.get("/",(req,res)=>{
+    const error=createHttpError(400,"something went wrong")
+    throw error;
     res.json({"data":"this is home page"})
+})
+
+
+
+
+//global error handler
+//as this is a global middleware, so it will run before
+//each and every route ...
+app.use((err:HttpError,req:Request,res:Response,next:NextFunction)=>{
+    const statusCode=err.statusCode || 500;
+
+    return res.status(statusCode).json({
+        message:err.message,
+        errStack:process.env.NODE_ENV === "development" ? err.stack : ""
+
+    })
+
 })
 
 export default app
