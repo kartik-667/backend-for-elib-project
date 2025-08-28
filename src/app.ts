@@ -2,15 +2,22 @@ import express, { type NextFunction, type Request, type Response} from 'express'
 import type { HttpError } from 'http-errors'
 import {config} from 'dotenv'
 import createHttpError from 'http-errors'
+import userRouter from '../routes/user.route.ts'
 config()
 
 const app=express()
+
+app.use(express.json())
+app.use(express.urlencoded({extended:true}))
+
 
 app.get("/",(req,res)=>{
     const error=createHttpError(400,"something went wrong")
     throw error;
     res.json({"data":"this is home page"})
 })
+
+app.use('/api/users',userRouter)
 
 
 
