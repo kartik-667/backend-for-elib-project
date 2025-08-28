@@ -3,6 +3,8 @@ import bookModel from "../models/book.model.ts"
 
 const registerBook=async (req:Request,res:Response)=>{
 try {
+    console.log('uploaded files -> ',req.files);
+    
     
 
     
@@ -14,3 +16,5 @@ try {
     
 }
 }
+
+export {registerBook}
