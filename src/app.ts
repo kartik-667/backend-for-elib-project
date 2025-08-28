@@ -3,6 +3,7 @@ import type { HttpError } from 'http-errors'
 import {config} from 'dotenv'
 import createHttpError from 'http-errors'
 import userRouter from '../routes/user.route.ts'
+import bookRouter from '../routes/book.route.ts'
 config()
 
 const app=express()
@@ -18,6 +19,7 @@ app.get("/",(req,res)=>{
 })
 
 app.use('/api/users',userRouter)
+app.use('/api/books',bookRouter)
 
 
 
