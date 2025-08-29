@@ -4,12 +4,14 @@ import {config} from 'dotenv'
 import createHttpError from 'http-errors'
 import userRouter from '../routes/user.route.ts'
 import bookRouter from '../routes/book.route.ts'
+import cookieparser from 'cookie-parser'
 config()
 
 const app=express()
 
 app.use(express.json())
 app.use(express.urlencoded({extended:true}))
+app.use(cookieparser())
 
 
 app.get("/",(req,res)=>{

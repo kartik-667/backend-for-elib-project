@@ -66,6 +66,9 @@ export const signInuser=async (req:Request,res:Response)=>{
             const check=await bcrypt.compare(password,user.password)
             if(check){
                 const token=jwt.sign({userid:user._id},process.env.JWT_SECRET as string)
+                res.cookie("token",token,{
+                    httpOnly:true,
+                })
 
                 return res.status(200).json({
                     msg:"signed in successfully",
@@ -99,6 +102,7 @@ export const signOut=(req:Request,res:Response)=>{
             req.user=""
             
         }
+        res.clearCookie("token")
         return res.status(200).json({
             msg:"signed out successfully"
         })
