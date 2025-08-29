@@ -29,12 +29,27 @@ try {
         format:coverImageMimeType,
     })
 
-    if(uploadResult){
-        console.log(uploadResult);
+    //this is pdf
+    const bookfilename=files.file[0]?.filename
+    const bookfilepath=path.resolve(__dirname,"../public/data/uploads",bookfilename)
+
+    const bookfileuploadresult=await cloudinary.uploader.upload(bookfilepath,{
+        resource_type:"raw",
+        filename_override:bookfilename,
+        folder:"book-pdfs",
+        format:"pdf"
+    })
+
+
+
+
+    if(uploadResult && bookfileuploadresult){
+        console.log({uploadResult,bookfileuploadresult});
         
         return res.status(201).json({
             msg:"book registered successfully",
-            data:uploadResult
+            coverimage:uploadResult,
+            pdfdata:bookfileuploadresult
         })
     }
     
