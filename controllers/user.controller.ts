@@ -65,7 +65,7 @@ export const signInuser=async (req:Request,res:Response)=>{
             //check password
             const check=await bcrypt.compare(password,user.password)
             if(check){
-                const token=jwt.sign({userid:user._id},process.env.JWT_SECRET)
+                const token=jwt.sign({userid:user._id},process.env.JWT_SECRET as string)
 
                 return res.status(200).json({
                     msg:"signed in successfully",
