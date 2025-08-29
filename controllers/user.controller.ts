@@ -67,7 +67,7 @@ export const signInuser=async (req:Request,res:Response)=>{
             if(check){
                 const token=jwt.sign({userid:user._id},process.env.JWT_SECRET as string)
                 res.cookie("token",token,{
-                    httpOnly:true,
+                    httpOnly:true, //we can prevent attack by not accessing js
                 })
 
                 return res.status(200).json({

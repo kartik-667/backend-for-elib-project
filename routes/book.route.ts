@@ -4,6 +4,7 @@ import { registerBook } from "../controllers/book.controller.ts";
 import multer from "multer";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import verifyToken from "../middlewares/verifyToken.ts";
 
 const __filename=fileURLToPath(import.meta.url)
 const __dirname=path.dirname(__filename)
@@ -17,7 +18,7 @@ const upload=multer({
 const bookRouter=Router()
 
 
-bookRouter.post('/register', upload.fields([
+bookRouter.post('/register', verifyToken,upload.fields([
     {name:"coverImage",maxCount:1},
     {name:"file",maxCount:1}
 ]),registerBook)

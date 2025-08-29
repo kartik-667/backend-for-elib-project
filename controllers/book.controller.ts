@@ -45,7 +45,7 @@ try {
     const newbook=await bookModel.create({
         title,
         genre,
-        author:"68aec08a0fe5f26f41e8c6f2", //change it later as per jwt
+        author:req.user.userid, 
         coverImage:uploadResult.secure_url,
         file:bookfileuploadresult.secure_url,
 
