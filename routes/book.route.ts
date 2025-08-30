@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { registerBook, updateBook } from "../controllers/book.controller.ts";
+import { getAllBooks, registerBook, updateBook } from "../controllers/book.controller.ts";
 
 import multer from "multer";
 import path from "node:path";
@@ -17,6 +17,8 @@ const upload=multer({
 
 const bookRouter=Router()
 
+console.log('book router loaded');
+
 
 bookRouter.post('/register', verifyToken,upload.fields([
     {name:"coverImage",maxCount:1},
@@ -24,5 +26,7 @@ bookRouter.post('/register', verifyToken,upload.fields([
 ]),registerBook)
 
 bookRouter.put('/:bookid',verifyToken,updateBook)
+
+bookRouter.get('/all',getAllBooks)
 
 export default bookRouter
