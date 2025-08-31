@@ -236,6 +236,30 @@ const deleteBook=async(req:Request,res:Response)=>{
       });
     }
 
+    const coverimageurl=bookobj.coverImage.split('/')
+    const coverimagepath=coverimageurl.at(-2) + "/" + coverimageurl.at(-1)
+    //now remove the dot
+    const updatedcoverpath=coverimagepath.split('.').at(0) as string
+
+    //pdf 
+    const filepathurl=bookobj.file.split('/')
+    const finalfilepath=filepathurl.at(-2) + "/" + (filepathurl.at(-1)) as string
+
+    try {
+      await cloudinary.uploader.destroy(finalfilepath,{
+        resource_type:"raw",
+      })
+      await cloudinary.uploader.destroy(updatedcoverpath)
+      
+    } catch (error) {
+      console.log('error while deleting from cloudinary',error);
+      
+      
+    }
+
+
+
+
     const result=await bookModel.deleteOne({
       _id:bookid
     })
@@ -246,7 +270,7 @@ const deleteBook=async(req:Request,res:Response)=>{
       });
     }
 
-    return res.status(200).json({
+    return res.status(204).json({
       msg:"book deleted successfully"
     })
     
@@ -260,4 +284,22 @@ const deleteBook=async(req:Request,res:Response)=>{
 
 }
 
-export { registerBook, updateBook,getAllBooks, deleteBook };
+const getSingleBook=async (req:Request,res:Response)=>{
+  try {
+    const bookid=req.params.bookid
+
+    const result=await bookModel.findById(bookid)
+    return res.status(200).json({
+      book:result
+    })
+    
+  } catch (error) {
+    console.log("error while getting book",error);
+    return res.status(500).json({
+        msg:error
+    })
+    
+  }
+}
+
+export { registerBook, updateBook,getAllBooks, deleteBook, getSingleBook };
