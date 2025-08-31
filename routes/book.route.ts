@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { getAllBooks, registerBook, updateBook } from "../controllers/book.controller.ts";
+import { deleteBook, getAllBooks, registerBook, updateBook } from "../controllers/book.controller.ts";
 
 import multer from "multer";
 import path from "node:path";
@@ -26,6 +26,7 @@ bookRouter.post('/register', verifyToken,upload.fields([
 ]),registerBook)
 
 bookRouter.put('/:bookid',verifyToken,updateBook)
+bookRouter.delete("/:bookid",verifyToken,deleteBook)
 
 bookRouter.get('/all',getAllBooks)
 

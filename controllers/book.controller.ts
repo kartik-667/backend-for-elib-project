@@ -218,4 +218,46 @@ const getAllBooks=async (req:Request,res:Response)=>{
 
 }
 
-export { registerBook, updateBook,getAllBooks };
+const deleteBook=async(req:Request,res:Response)=>{
+  try {
+    const bookid=req.params.bookid
+    //check whether user is actually owner or not
+    const user=req.user
+    const bookobj=await bookModel.findById(bookid)
+    if(!bookobj){
+      return res.status(400).json({
+        msg:"no book found with given id "
+      })
+    }
+
+    if (bookobj.author.toString() !== user.userid.toString()) {
+      return res.status(403).json({
+        msg: "User not authorised",
+      });
+    }
+
+    const result=await bookModel.deleteOne({
+      _id:bookid
+    })
+
+    if (result.deletedCount === 0) {
+      return res.status(500).json({
+        msg: "Failed to delete book"
+      });
+    }
+
+    return res.status(200).json({
+      msg:"book deleted successfully"
+    })
+    
+  } catch (error) {
+    console.log("error while deleting book");
+    return res.status(500).json({
+        msg:error
+    })
+    
+  }
+
+}
+
+export { registerBook, updateBook,getAllBooks, deleteBook };
