@@ -29,4 +29,10 @@ bookRouter.put('/:bookid',verifyToken,updateBook)
 
 bookRouter.get('/all',getAllBooks)
 
+bookRouter.get('/test',(req,res)=>{
+    return res.status(200).json({
+        msg:"this is a test route"
+    })
+})
+
 export default bookRouter

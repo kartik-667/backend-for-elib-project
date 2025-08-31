@@ -196,6 +196,8 @@ const updateBook = async (req: Request, res: Response) => {
 
 const getAllBooks=async (req:Request,res:Response)=>{
     try {
+      console.log('all book api was hit');
+      
         const books=await bookModel.find()
         if(books.length ===0){
             return res.status(400).json({

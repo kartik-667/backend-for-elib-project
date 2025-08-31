@@ -1,8 +1,6 @@
 import type { Request, Response, NextFunction } from 'express';
 import jwt, { type JwtPayload } from 'jsonwebtoken'
-import { config
-    
- } from 'dotenv';
+import { config} from 'dotenv';
  config()
 
 const verifyToken=async (req:Request,res:Response,next:NextFunction)=>{
